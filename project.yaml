@@ -1,0 +1,172 @@
+# project.yaml
+
+project:
+  name: uas-etl-dengue-cuaca
+  title: Agregasi Data Kasus Dengue dan Cuaca Bulanan di Indonesia
+  course: Komputasi Berbasis Jaringan
+  institution: Universitas Negeri Surabaya
+  type: UAS kelompok
+  members: 3
+
+problem:
+  summary: Data kasus dengue dan data cuaca berasal dari sumber berbeda sehingga perlu diintegrasikan.
+  audience_note: Dengue dikenal masyarakat Indonesia sebagai DBD.
+  scope:
+    - integrasi data
+    - ETL
+    - job scheduling
+    - message queue
+    - benchmark worker
+
+data_sources:
+  dengue:
+    name: OpenDengue
+    format: CSV
+    structure: tabular
+    fields:
+      - province
+      - period
+      - dengue_total
+      - source
+      - case_definition
+  weather:
+    name: Open-Meteo
+    format: JSON
+    structure: hourly_time_series
+    fields:
+      - time
+      - temperature_2m
+      - relative_humidity_2m
+      - precipitation
+  metadata:
+    name: OpenDengue metadata
+    format: text
+    structure: case_definition_text
+
+example_batch:
+  province: Jawa Timur
+  month: 2023-01
+  weather_reference_point:
+    name: Surabaya
+    latitude: -7.2575
+    longitude: 112.7521
+
+etl:
+  extract:
+    - read_opendengue_csv
+    - read_openmeteo_json
+    - read_case_definition_metadata
+  transform:
+    - normalize_province
+    - normalize_month
+    - aggregate_hourly_weather_to_monthly
+    - match_case_definition_terms
+  load:
+    - save_staging_dengue
+    - save_staging_weather
+    - upsert_fact_dengue_weather
+
+messaging:
+  broker: RabbitMQ
+  exchange:
+    name: etl.jobs
+    type: topic
+  queues:
+    - name: q.dengue
+      routing_key: extract.dengue
+    - name: q.weather
+      routing_key: extract.weather
+  ack_policy: after_successful_database_write
+
+database:
+  engine: MySQL
+  tables:
+    - stg_dengue
+    - stg_weather
+    - fact_dengue_weather
+    - job_log
+
+team_roles:
+  member_1:
+    role: data_source_and_parser
+    outputs:
+      - notebooks/01_cek_data_dengue.ipynb
+      - notebooks/02_cek_data_cuaca.ipynb
+      - src/parse_dengue.py
+      - src/parse_weather.py
+      - data/README_data.md
+  member_2:
+    role: scheduler_rabbitmq_worker
+    outputs:
+      - src/scheduler.py
+      - src/worker.py
+      - docker-compose.yml
+      - requirements.txt
+  member_3:
+    role: database_integration_benchmark
+    outputs:
+      - src/config.py
+      - src/db.py
+      - src/integrator.py
+      - src/benchmark.py
+      - notebooks/03_etl_satu_batch.ipynb
+      - notebooks/04_benchmark_worker.ipynb
+      - results/benchmark.csv
+
+benchmark:
+  scenarios:
+    - id: A
+      name: direct_processing_one_process
+    - id: B
+      name: rabbitmq_one_worker
+    - id: C
+      name: rabbitmq_two_workers
+  metrics:
+    - duration_seconds
+    - job_count
+    - row_count
+    - consistency_check
+    - speedup
+
+
+docker:
+  strategy: partial_containerization
+  services_in_docker:
+    - rabbitmq
+    - mysql
+  services_run_manually:
+    - scheduler.py
+    - worker.py
+    - integrator.py
+    - benchmark.py
+  required_local_tools:
+    - Docker Desktop
+    - Git
+    - Python
+    - VS Code
+  rabbitmq:
+    image: rabbitmq:3-management
+    amqp_port: 5672
+    management_port: 15672
+    dashboard_url: http://localhost:15672
+    default_username: guest
+    default_password: guest
+  mysql:
+    image: mysql:8
+    port: 3306
+    database: etl_dengue
+  minimum_demo:
+    - docker_compose_up_success
+    - rabbitmq_dashboard_accessible
+    - mysql_database_accessible
+    - worker_receives_job
+    - final_table_query_success
+
+deliverables:
+  - proposal_pdf
+  - report_pdf
+  - notebooks
+  - source_code
+  - docker_compose_optional
+  - benchmark_result
+  - screenshots

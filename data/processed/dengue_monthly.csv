@@ -1,0 +1,121 @@
+province_code,province_name,month,dengue_cases,source_name,case_definition_raw,case_definition_category,review_status,batch_id,updated_at
+ID-BA,Bali,2022-01,562,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-01-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-02,311,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-02-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-03,376,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-03-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-04,575,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-04-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-05,773,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-05-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-06,628,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-06-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-07,407,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-07-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-08,341,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-08-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-09,311,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-09-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-10,320,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-10-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-11,437,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-11-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2022-12,720,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-12-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-01,965,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-01-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-02,963,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-02-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-03,1005,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-03-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-04,870,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-04-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-05,851,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-05-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-06,603,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-06-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-07,471,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-07-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-08,339,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-08-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-09,276,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-09-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-10,251,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-10-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-11,238,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-11-ID-BA,2026-12-05 04:13:44
+ID-BA,Bali,2023-12,267,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-12-ID-BA,2026-12-05 04:13:44
+ID-JB,Jawa Barat,2022-01,5940,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-01-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-02,3512,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-02-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-03,3168,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-03-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-04,3070,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-04-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-05,3710,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-05-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-06,3488,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-06-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-07,3105,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-07-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-08,2841,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-08-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-09,2383,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-09-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-10,1934,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-10-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-11,1766,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-11-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2022-12,1691,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-12-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-01,1963,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-01-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-02,1652,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-02-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-03,1613,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-03-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-04,1273,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-04-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-05,1708,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-05-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-06,1578,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-06-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-07,1561,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-07-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-08,1791,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-08-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-09,1469,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-09-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-10,1323,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-10-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-11,1326,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-11-ID-JB,2026-12-05 04:13:43
+ID-JB,Jawa Barat,2023-12,2071,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-12-ID-JB,2026-12-05 04:13:43
+ID-JI,Jawa Timur,2022-01,2912,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-01-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-02,1325,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-02-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-03,1017,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-03-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-04,987,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-04-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-05,1101,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-05-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-06,1133,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-06-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-07,916,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-07-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-08,799,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-08-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-09,658,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-09-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-10,682,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-10-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-11,795,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-11-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2022-12,910,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-12-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-01,1637,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-01-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-02,1119,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-02-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-03,1127,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-03-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-04,747,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-04-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-05,837,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-05-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-06,686,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-06-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-07,497,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-07-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-08,469,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-08-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-09,485,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-09-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-10,520,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-10-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-11,552,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-11-ID-JI,2026-12-05 04:13:42
+ID-JI,Jawa Timur,2023-12,725,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-12-ID-JI,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-01,718,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-01-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-02,455,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-02-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-03,821,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-03-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-04,954,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-04-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-05,1055,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-05-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-06,872,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-06-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-07,964,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-07-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-08,640,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-08-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-09,456,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-09-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-10,358,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-10-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-11,428,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-11-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2022-12,417,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-12-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2023-01,525,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-01-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2023-02,434,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-02-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2023-03,494,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-03-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2023-04,499,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-04-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2023-05,480,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-05-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2023-06,319,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-06-ID-JK,2026-12-05 04:13:42
+ID-JK,DKI Jakarta,2023-07,308,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-07-ID-JK,2026-12-05 04:13:43
+ID-JK,DKI Jakarta,2023-08,242,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-08-ID-JK,2026-12-05 04:13:43
+ID-JK,DKI Jakarta,2023-09,189,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-09-ID-JK,2026-12-05 04:13:43
+ID-JK,DKI Jakarta,2023-10,183,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-10-ID-JK,2026-12-05 04:13:43
+ID-JK,DKI Jakarta,2023-11,118,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-11-ID-JK,2026-12-05 04:13:43
+ID-JK,DKI Jakarta,2023-12,117,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-12-ID-JK,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-01,1880,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-01-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-02,924,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-02-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-03,926,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-03-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-04,1190,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-04-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-05,1134,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-05-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-06,848,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-06-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-07,1220,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-07-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-08,902,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-08-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-09,764,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-09-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-10,869,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-10-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-11,870,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-11-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2022-12,949,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2022-12-ID-JT,2026-12-05 04:13:43
+ID-JT,Jawa Tengah,2023-01,1159,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-01-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-02,804,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-02-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-03,717,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-03-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-04,671,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-04-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-05,692,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-05-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-06,570,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-06-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-07,444,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-07-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-08,349,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-08-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-09,278,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-09-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-10,286,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-10-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-11,285,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-11-ID-JT,2026-12-05 04:13:44
+ID-JT,Jawa Tengah,2023-12,404,WHOSEARO:WHOSEARO-IDN-2024-Y01-03,Number of reported total dengue cases,total_dengue_mixed,needs_review,batch-2023-12-ID-JT,2026-12-05 04:13:44
