@@ -25,11 +25,21 @@ def parse_weather_json(
     """Read Open-Meteo hourly JSON, validate array lengths, and aggregate to monthly metrics."""
     file_path = resolve_path(input_path)
     with file_path.open("r", encoding="utf-8") as f:
-        hourly = json.load(f).get("hourly")
+        raw = json.load(f)
+    hourly = raw.get("hourly")
     if not isinstance(hourly, dict):
         raise ValueError(f"Missing 'hourly' object in {file_path}")
 
+    units = raw.get("hourly_units")
+    if isinstance(units, dict):
+        expected_units = {"temperature_2m": "°C", "relative_humidity_2m": "%", "precipitation": "mm"}
+        for key, expected in expected_units.items():
+            if key in units and units[key] != expected:
+                raise ValueError(f"Unexpected unit for {key} in {file_path}: {units[key]!r} != {expected!r}")
+
     times, temps, hums, precs = (hourly.get(k, []) for k in ("time", "temperature_2m", "relative_humidity_2m", "precipitation"))
+    if not all(isinstance(arr, list) for arr in (times, temps, hums, precs)):
+        raise ValueError(f"Invalid hourly array type in {file_path}")
     if len({len(times), len(temps), len(hums), len(precs)}) != 1:
         raise ValueError(f"Mismatched hourly array lengths in {file_path}")
 

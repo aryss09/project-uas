@@ -130,12 +130,12 @@ docker compose down -v
 1. Jalankan Docker Compose (`docker compose up -d`).
 2. Buka RabbitMQ Dashboard (`http://localhost:15672`).
 3. Pastikan MySQL aktif (`docker compose ps`).
-4. Jalankan 1 atau 2 worker (`python src/worker.py`).
-5. Jalankan scheduler (`python src/scheduler.py`).
+4. Jalankan 1 atau 2 worker (`python -m src.worker`).
+5. Jalankan scheduler (`python -m src.scheduler`).
 6. Lihat job masuk ke queue (`q.dengue` dan `q.weather`).
 7. Lihat worker memproses job dan mengirim ACK.
-8. Jalankan integrator (`python src/integrator.py`) dan cek hasil di MySQL.
-9. Jalankan benchmark (`python src/benchmark.py` / `notebooks/04_benchmark_worker.ipynb`).
+8. Jalankan integrator (`python -m src.integrator --export-csv`) dan cek hasil di MySQL.
+9. Jalankan benchmark (`python -m src.benchmark --runs 3` / `notebooks/04_benchmark_worker.ipynb`).
 
 ### Catatan Penting
 

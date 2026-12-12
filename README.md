@@ -225,9 +225,9 @@ Ringkasan hasil pengujian terukur (`120 batch / 240 job`, `3x run`, CPU 12 core,
 
 | Skenario | Konfigurasi | Durasi Median | Rentang Durasi | Baris Akhir | Konsistensi |
 |---|---|---:|---:|---:|---|
-| A | `direct_processing_one_process` | 14.85 dtk | 14.81 – 15.25 dtk | 120 | `True` |
-| B | `rabbitmq_one_worker` | 15.41 dtk | 15.15 – 15.98 dtk | 120 | `True` |
-| C | `rabbitmq_two_workers` | 8.21 dtk | 7.70 – 9.00 dtk | 120 | `True` |
+| A | `direct_processing_one_process` | 10.12 dtk | 9.75 – 10.12 dtk | 120 | `True` |
+| B | `rabbitmq_one_worker` | 10.24 dtk | 10.16 – 10.25 dtk | 120 | `True` |
+| C | `rabbitmq_two_workers` | 3.98 dtk | 3.89 – 5.21 dtk | 120 | `True` |
 
 ---
 
@@ -245,7 +245,7 @@ Urutan yang disarankan:
 3. `notebooks/03_etl_satu_batch.ipynb` — simulasi 1 batch (Jawa Timur `2023-01`), uji status parsial, & uji anti-duplikasi.
 4. `notebooks/04_benchmark_worker.ipynb` — ringkasan tabel benchmark, grafik, & query `fact_dengue_weather`.
 
-*(Atau eksekusi headless seluruh notebook via CLI: `jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb`.)*
+*(Atau eksekusi headless seluruh notebook via PowerShell: `Get-ChildItem notebooks\*.ipynb | ForEach-Object { jupyter nbconvert --to notebook --execute --inplace $_.FullName }`.)*
 
 ---
 

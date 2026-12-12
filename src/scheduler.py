@@ -32,8 +32,6 @@ from src.config import (
     build_batches,
 )
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s %(message)s")
-logging.getLogger("pika").setLevel(logging.WARNING)
 logger = logging.getLogger("scheduler")
 
 
@@ -77,6 +75,8 @@ def publish_batches(batches: list[dict[str, Any]]) -> int:
 
 def run_scheduled(interval_seconds: int = 10, max_batches: int | None = None) -> None:
     """Run APScheduler to emit one province-month batch every interval_seconds."""
+    if max_batches is not None and max_batches <= 0:
+        return
     demo_first = build_batch(DEMO_PROVINCE_CODE, DEMO_MONTH)
     queue_batches = [demo_first, *(b for b in build_batches() if b["batch_id"] != demo_first["batch_id"])]
     idx = 0
@@ -88,7 +88,8 @@ def run_scheduled(interval_seconds: int = 10, max_batches: int | None = None) ->
         idx += 1
         if max_batches is not None and idx >= max_batches:
             logger.info("Published final scheduled batch (%d/%d).", idx, max_batches)
-            scheduler.shutdown(wait=False)
+            if scheduler.running:
+                scheduler.shutdown(wait=False)
 
     logger.info("Starting APScheduler (interval=%ds, first=%s)", interval_seconds, demo_first["batch_id"])
     _emit_next()
@@ -101,6 +102,8 @@ def run_scheduled(interval_seconds: int = 10, max_batches: int | None = None) ->
 
 
 def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s %(message)s")
+    logging.getLogger("pika").setLevel(logging.WARNING)
     parser = argparse.ArgumentParser(description="ETL Scheduler & RabbitMQ Producer")
     parser.add_argument("--once", action="store_true", help="Publish all configured batches immediately and exit.")
     parser.add_argument("--demo-one", action="store_true", help="Publish only Jawa Timur 2023-01 batch and exit.")

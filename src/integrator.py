@@ -14,9 +14,8 @@ if not __package__:
 import pandas as pd
 
 from src.config import DATA_PROCESSED_DIR
-from src.db import fetch_table_rows, init_schema, log_job, upsert_rows
+from src.db import db_cursor, fetch_table_rows, init_schema, log_job, upsert_rows
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [INTEGRATOR] %(levelname)s %(message)s")
 logger = logging.getLogger("integrator")
 
 
@@ -55,6 +54,18 @@ def run_integration(export_csv: bool = False) -> dict[str, Any]:
 
     written = upsert_rows("fact_dengue_weather", fact_rows, key_cols=("province_code", "month"))
 
+    # Perbarui status partial di job_log bila pasangan staging kini sudah lengkap
+    completed_ids = {f"integrate-{r['month']}-{r['province_code']}" for r in fact_rows}
+    if completed_ids:
+        with db_cursor() as cur:
+            cur.execute("SELECT job_id FROM job_log WHERE task = 'integrate_batch' AND status = 'partial'")
+            resolved = [(jid,) for (jid,) in cur.fetchall() if jid in completed_ids]
+            if resolved:
+                cur.executemany(
+                    "UPDATE job_log SET status = 'success', error_message = NULL WHERE job_id = %s",
+                    resolved,
+                )
+
     if export_csv:
         DATA_PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
         for name, rows in (
@@ -74,6 +85,7 @@ def run_integration(export_csv: bool = False) -> dict[str, Any]:
 
 
 def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [INTEGRATOR] %(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description="Integrate staging tables into fact_dengue_weather.")
     parser.add_argument("--export-csv", action="store_true", help="Export processed CSVs to data/processed/.")
     summary = run_integration(export_csv=parser.parse_args().export_csv)

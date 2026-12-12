@@ -97,10 +97,15 @@ def _load_opendengue_cached(csv_abs: str, sourcedata_abs: str) -> pd.DataFrame:
     src = pd.read_csv(sourcedata_abs, low_memory=False)
     src_cols = [c for c in ("UUID", "source_cat", "case_definition_original", "metadata_description") if c in src.columns]
     merged = df.merge(src[src_cols].drop_duplicates("UUID"), on="UUID", how="left")
-    merged["province_code"], merged["province_name"] = zip(
-        *(normalize_province(n, c) for n, c in zip(merged["adm_1_name"], merged["RNE_iso_code"]))
-    )
-    merged["month"] = [normalize_month(s, e) for s, e in zip(merged["calendar_start_date"], merged["calendar_end_date"])]
+    if merged.empty:
+        merged["province_code"] = pd.Series(dtype="object")
+        merged["province_name"] = pd.Series(dtype="object")
+        merged["month"] = pd.Series(dtype="object")
+    else:
+        merged["province_code"], merged["province_name"] = zip(
+            *(normalize_province(n, c) for n, c in zip(merged["adm_1_name"], merged["RNE_iso_code"]))
+        )
+        merged["month"] = [normalize_month(s, e) for s, e in zip(merged["calendar_start_date"], merged["calendar_end_date"])]
     return merged
 
 
@@ -135,6 +140,9 @@ def extract_dengue_record(
     ]
     if matches.empty:
         raise ValueError(f"OpenDengue record not found for {province_code} {month}")
+    if len(matches) > 1:
+        # Cegah duplikasi diam-diam jika ada lebih dari satu sumber untuk provinsi-bulan yang sama
+        raise ValueError(f"Multiple OpenDengue records ({len(matches)}) found for {province_code} {month}")
 
     row = matches.iloc[0]
     raw_cases = row["dengue_total"]

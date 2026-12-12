@@ -20,15 +20,18 @@ from src.parse_dengue import extract_dengue_record
 from src.parse_weather import parse_weather_json
 from src.scheduler import create_rabbitmq_connection, setup_topology
 
-logging.basicConfig(level=logging.INFO, format=f"%(asctime)s [WORKER pid={os.getpid()}] %(levelname)s %(message)s")
 logger = logging.getLogger("worker")
 
 
 def process_job(payload: dict[str, Any]) -> dict[str, Any]:
     """Execute a single dengue or weather ETL job and persist to MySQL staging + job_log."""
-    job_id, batch_id, task = payload["job_id"], payload["batch_id"], payload["task"]
-    province_code, province_name, month = payload["province_code"], payload["province_name"], payload["month"]
+    job_id = str(payload.get("job_id") or "unknown")
+    batch_id = str(payload.get("batch_id") or "unknown")
+    task = str(payload.get("task") or "unknown")
     try:
+        province_code = payload["province_code"]
+        province_name = payload["province_name"]
+        month = payload["month"]
         if task == "extract_dengue":
             record = extract_dengue_record(province_code, month, batch_id=batch_id, csv_path=payload["input_path"])
             upsert_rows("stg_dengue", [record], key_cols=("province_code", "month"))
@@ -40,7 +43,10 @@ def process_job(payload: dict[str, Any]) -> dict[str, Any]:
         log_job(job_id, batch_id, task, "success")
         return record
     except Exception as exc:
-        log_job(job_id, batch_id, task, "failed", str(exc))
+        try:
+            log_job(job_id, batch_id, task, "failed", str(exc))
+        except Exception:
+            logger.exception("Failed to write error state to job_log for %s", job_id)
         raise
 
 
@@ -62,9 +68,13 @@ def run_worker(max_jobs: int | None = None, prefetch_count: int = 1, quiet: bool
 
     def _on_message(channel: Any, method: Any, _props: Any, body: bytes) -> None:
         nonlocal processed
-        payload = json.loads(body.decode("utf-8"))
-        job_id = payload.get("job_id", "unknown")
+        job_id = "unknown"
         try:
+            # Decode JSON di dalam try agar pesan rusak di-NACK dan tidak mematikan worker
+            payload = json.loads(body.decode("utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("Job payload must be a JSON object")
+            job_id = str(payload.get("job_id") or "unknown")
             process_job(payload)
             channel.basic_ack(delivery_tag=method.delivery_tag)
             processed += 1
@@ -93,6 +103,8 @@ def run_worker(max_jobs: int | None = None, prefetch_count: int = 1, quiet: bool
 
 
 def main() -> None:
+    logging.basicConfig(level=logging.INFO, format=f"%(asctime)s [WORKER pid={os.getpid()}] %(levelname)s %(message)s")
+    logging.getLogger("pika").setLevel(logging.WARNING)
     parser = argparse.ArgumentParser(description="ETL RabbitMQ Worker for Dengue & Weather")
     parser.add_argument("--max-jobs", type=int, default=None, help="Stop cleanly after processing N jobs.")
     parser.add_argument("--prefetch", type=int, default=1, help="RabbitMQ QoS prefetch count (default: 1).")
