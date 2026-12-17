@@ -12,6 +12,7 @@ from src.config import OPENMETEO_DIR, PROVINCES, resolve_path
 
 
 def _is_finite_num(value: Any) -> bool:
+    # Pastikan bukan boolean/NaN/Inf sehingga nilai hilang tidak pernah dianggap angka 0
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
@@ -57,12 +58,14 @@ def parse_weather_json(
             valid_precs.append(float(prec))
         valid_hour_count += int(t_ok and h_ok and p_ok)
 
+    # Hitung jumlah jam seharusnya pada bulan terkait (672/696/720/744 jam) untuk menilai kelengkapan data
     expected_hours = calendar.monthrange(*map(int, month.split("-")))[1] * 24
     quality_status = "missing" if valid_hour_count == 0 else ("incomplete" if valid_hour_count < expected_hours else "complete")
     return {
         "province_code": province_code,
         "province_name": province_name,
         "month": month,
+        # Suhu & kelembapan diringkas dengan rata-rata (mean), presipitasi dijumlahkan (sum) sebagai akumulasi bulanan
         "avg_temperature": round(sum(valid_temps) / len(valid_temps), 2) if valid_temps else None,
         "avg_humidity": round(sum(valid_hums) / len(valid_hums), 2) if valid_hums else None,
         "total_precipitation": round(sum(valid_precs), 2) if valid_precs else None,

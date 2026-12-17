@@ -9,6 +9,7 @@ import mysql.connector
 
 from src.config import MYSQL_DATABASE, MYSQL_HOST, MYSQL_PASSWORD, MYSQL_PORT, MYSQL_USER
 
+# Daftar putih nama tabel yang boleh diakses helper SQL untuk mencegah SQL injection
 ALLOWED_TABLES = {"stg_dengue", "stg_weather", "fact_dengue_weather", "job_log"}
 
 SCHEMA_STATEMENTS = [
@@ -78,6 +79,7 @@ def _validate_table(table_name: str) -> str:
 @contextmanager
 def db_cursor(dictionary: bool = False) -> Iterator[Any]:
     """Yield a MySQL cursor and commit/rollback and close cleanly."""
+    # autocommit=False memastikan seluruh query dalam blok `with` dijalankan dalam 1 transaksi
     conn = mysql.connector.connect(
         host=MYSQL_HOST, port=MYSQL_PORT, database=MYSQL_DATABASE,
         user=MYSQL_USER, password=MYSQL_PASSWORD, autocommit=False,
@@ -119,6 +121,7 @@ def upsert_rows(table_name: str, rows: list[dict[str, Any]], key_cols: tuple[str
     val_sql = ", ".join(f"%({c})s" for c in cols)
     update_cols = [c for c in cols if c not in key_cols]
     upd_sql = ", ".join(f"{c} = VALUES({c})" for c in update_cols)
+    # ON DUPLICATE KEY UPDATE membuat penulisan bersifat idempoten (aman jika job diulang tanpa duplikasi)
     sql = f"INSERT INTO {table_name} ({col_sql}) VALUES ({val_sql}) ON DUPLICATE KEY UPDATE {upd_sql}"
     with db_cursor() as cur:
         cur.executemany(sql, rows)

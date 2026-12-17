@@ -25,6 +25,7 @@ def run_integration(export_csv: bool = False) -> dict[str, Any]:
     dengue_rows = fetch_table_rows("stg_dengue", order_by="province_code, month")
     weather_rows = fetch_table_rows("stg_weather", order_by="province_code, month")
 
+    # Petakan kedua tabel staging berdasarkan pasangan kunci (province_code, month)
     dengue_map = {(r["province_code"], r["month"]): r for r in dengue_rows}
     weather_map = {(r["province_code"], r["month"]): r for r in weather_rows}
 
@@ -47,6 +48,7 @@ def run_integration(export_csv: bool = False) -> dict[str, Any]:
                 "status": status,
             })
         else:
+            # Jika baru satu sumber yang masuk, jangan paksa masuk ke fact; catat sebagai batch parsial di job_log
             missing_side = "weather" if w_row is None else "dengue"
             batch_id = (d_row or w_row)["batch_id"] or f"batch-{month}-{province_code}"
             partial_batches.append({"batch_id": batch_id, "province_code": province_code, "month": month, "status": f"partial_missing_{missing_side}"})

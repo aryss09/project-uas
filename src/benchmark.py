@@ -27,6 +27,7 @@ from src.worker import process_job
 
 logger = logging.getLogger("benchmark")
 
+# Kolom bisnis pada fact_dengue_weather yang dibandingkan antar-skenario (timestamp updated_at diabaikan)
 FACT_BUSINESS_COLS = (
     "province_code",
     "province_name",
@@ -44,6 +45,7 @@ def _prepare_queues() -> None:
     try:
         ch = conn.channel()
         setup_topology(ch)
+        # Tolak menjalankan benchmark jika masih ada worker eksternal agar pembagian beban Skenario B/C akurat
         for queue in (DENGUE_QUEUE, WEATHER_QUEUE):
             if ch.queue_declare(queue=queue, passive=True).method.consumer_count > 0:
                 raise RuntimeError(f"Stop external workers listening on {queue} before running benchmark.")
@@ -53,6 +55,7 @@ def _prepare_queues() -> None:
 
 
 def _wait_for_workers_ready(worker_count: int, timeout_s: float = 15.0) -> None:
+    # Tunggu hingga seluruh worker tersambung ke broker sebelum timer t0 dimulai
     deadline = time.perf_counter() + timeout_s
     conn = create_rabbitmq_connection()
     try:
@@ -118,6 +121,7 @@ def _run_scenario_rabbitmq(batches: list[dict[str, Any]], worker_count: int) -> 
         t0 = time.perf_counter()
         publish_batches(batches)
         _wait_for_jobs_done(len(batches) * 2)
+        # export_csv=False di semua skenario agar waktu penulisan file tidak memihak skenario tertentu
         run_integration(export_csv=False)
         return time.perf_counter() - t0
     finally:

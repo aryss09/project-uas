@@ -56,10 +56,12 @@ def run_worker(max_jobs: int | None = None, prefetch_count: int = 1, quiet: bool
     conn = create_rabbitmq_connection()
     ch = conn.channel()
     setup_topology(ch)
+    # prefetch_count=1 memastikan 1 worker hanya memegang 1 pesan aktif sehingga beban terbagi adil antar worker
     ch.basic_qos(prefetch_count=prefetch_count)
     processed = 0
 
     def _request_stop(*_args: Any) -> None:
+        # Hentikan consumer secara aman saat menerima Ctrl+C / SIGTERM tanpa memotong transaksi DB yang sedang berjalan
         if conn.is_open:
             conn.add_callback_threadsafe(ch.stop_consuming)
 
@@ -76,6 +78,7 @@ def run_worker(max_jobs: int | None = None, prefetch_count: int = 1, quiet: bool
                 raise ValueError("Job payload must be a JSON object")
             job_id = str(payload.get("job_id") or "unknown")
             process_job(payload)
+            # Kirim ACK hanya setelah penulisan ke MySQL (staging + job_log) berhasil
             channel.basic_ack(delivery_tag=method.delivery_tag)
             processed += 1
             if not quiet:
@@ -84,8 +87,10 @@ def run_worker(max_jobs: int | None = None, prefetch_count: int = 1, quiet: bool
                 channel.stop_consuming()
         except Exception as exc:
             logger.exception("FAILED %s: %s", job_id, exc)
+            # requeue=False agar pesan rusak tidak menyebabkan loop kegagalan berulang
             channel.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
 
+    # Satu worker yang sama menyimak kedua antrean (q.dengue dan q.weather)
     for queue in (DENGUE_QUEUE, WEATHER_QUEUE):
         ch.basic_consume(queue=queue, on_message_callback=_on_message)
 

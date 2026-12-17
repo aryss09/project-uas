@@ -45,6 +45,7 @@ def create_rabbitmq_connection() -> pika.BlockingConnection:
 
 def setup_topology(channel: pika.adapters.blocking_connection.BlockingChannel) -> None:
     """Declare topic exchange, durable queues, and routing-key bindings."""
+    # durable=True agar exchange, antrean, dan binding tidak hilang jika broker RabbitMQ restart
     channel.exchange_declare(exchange=EXCHANGE_NAME, exchange_type=EXCHANGE_TYPE, durable=True)
     for queue, rk in ((DENGUE_QUEUE, DENGUE_ROUTING_KEY), (WEATHER_QUEUE, WEATHER_ROUTING_KEY)):
         channel.queue_declare(queue=queue, durable=True)
@@ -53,6 +54,7 @@ def setup_topology(channel: pika.adapters.blocking_connection.BlockingChannel) -
 
 def publish_batch(channel: pika.adapters.blocking_connection.BlockingChannel, batch: dict[str, Any]) -> None:
     """Publish both dengue and weather jobs for a single province-month batch."""
+    # delivery_mode=2 menandai pesan persisten agar tidak hilang di memori broker sebelum di-ACK
     props = pika.BasicProperties(delivery_mode=2, content_type="application/json")
     for rk, key in ((DENGUE_ROUTING_KEY, "dengue_job"), (WEATHER_ROUTING_KEY, "weather_job")):
         payload = batch[key]
@@ -92,6 +94,7 @@ def run_scheduled(interval_seconds: int = 10, max_batches: int | None = None) ->
                 scheduler.shutdown(wait=False)
 
     logger.info("Starting APScheduler (interval=%ds, first=%s)", interval_seconds, demo_first["batch_id"])
+    # Kirim batch pertama segera agar demo tidak menunggu jeda interval awal
     _emit_next()
     if max_batches is None or idx < max_batches:
         scheduler.add_job(_emit_next, "interval", seconds=interval_seconds, id="etl_batch_emitter")

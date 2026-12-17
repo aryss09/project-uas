@@ -11,6 +11,7 @@ import pandas as pd
 
 from src.config import OPENDENGUE_CSV_PATH, OPENDENGUE_SOURCEDATA_PATH, resolve_path
 
+# Peta normalisasi nama provinsi mentah (termasuk nama terpotong seperti "KALIMANTAN SELATA") ke kode kanonik
 PROVINCE_NAME_MAP: dict[str, tuple[str, str]] = {
     "ACEH": ("ID-AC", "Aceh"),
     "BABEL": ("ID-BB", "Kepulauan Bangka Belitung"),
@@ -70,6 +71,7 @@ def normalize_month(calendar_start_date: Any, calendar_end_date: Any = None) -> 
     if pd.isna(calendar_start_date) or len(start_str := str(calendar_start_date).strip()) < 7:
         return None
     ym_start = start_str[:7]
+    # Tolak rentang lintas bulan (mis. data tahunan 2023-01..2023-12) agar tidak terhitung sebagai data bulanan
     if pd.notna(calendar_end_date) and len(end_str := str(calendar_end_date).strip()) >= 7 and end_str[:7] != ym_start:
         return None
     return ym_start
@@ -82,6 +84,7 @@ def classify_case_definition(raw_text: Any, standardised: Any = None) -> tuple[s
 
     normalized = re.sub(r"\s+", " ", str(raw_text).strip())
     lowered = normalized.lower()
+    # Klasifikasi definisi kasus berbasis aturan kata kunci agar DBD klinis tidak tercampur total dengue
     if any(t in lowered for t in ("dhf", "hemorrhagic", "haemorrhagic", "dbd", "dss")):
         return normalized, "dhf_clinical", "verified"
     if any(t in lowered for t in ("total", "reported number of dengue", "number of dengue cases")):
@@ -91,6 +94,7 @@ def classify_case_definition(raw_text: Any, standardised: Any = None) -> tuple[s
     return normalized, "other_dengue", "needs_review"
 
 
+# Simpan hasil pembacaan CSV + merge metadata di memori proses agar 120 job tidak baca file berulang
 @lru_cache(maxsize=4)
 def _load_opendengue_cached(csv_abs: str, sourcedata_abs: str) -> pd.DataFrame:
     df = pd.read_csv(csv_abs, low_memory=False)
